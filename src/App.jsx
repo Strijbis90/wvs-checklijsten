@@ -9,7 +9,10 @@ import { WorkUnitsPage } from './pages/WorkUnitsPage'
 import { TreatmentPlantsPage } from './pages/TreatmentPlantsPage'
 import { UsersPage } from './pages/UsersPage'
 import { AuditPage } from './pages/AuditPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
+import { ChecklistsPage } from './pages/ChecklistsPage'
+import { ChecklistDetailPage } from './pages/ChecklistDetailPage'
+import { ChecklistRunPage } from './pages/ChecklistRunPage'
+import { LogbooksPage } from './pages/LogbooksPage'
 
 function RequireAuth() {
   const { session, loading } = useAuth()
@@ -28,24 +31,10 @@ export default function App() {
         <Route index element={<DashboardPage />} />
         <Route path="werkeenheden" element={<WorkUnitsPage />} />
         <Route path="zuiveringen" element={<TreatmentPlantsPage />} />
-        <Route
-          path="checklijsten"
-          element={(
-            <PlaceholderPage
-              title="Checklijsten"
-              text="Checklijsten volgen nadat fase 2 is getest en goedgekeurd. Een gepubliceerde versie en haar controlepunten zijn in de database al onveranderbaar."
-            />
-          )}
-        />
-        <Route
-          path="logboeken"
-          element={(
-            <PlaceholderPage
-              title="Logboeken"
-              text="Logboeken volgen later. Een afwijking is een apart gegeven en kan daarna gekoppeld worden aan een logboekregel."
-            />
-          )}
-        />
+        <Route path="checklijsten" element={<ChecklistsPage />} />
+        <Route path="checklijsten/:checklistId" element={<ChecklistDetailPage />} />
+        <Route path="registraties/:runId" element={<ChecklistRunPage />} />
+        <Route path="logboeken" element={<LogbooksPage />} />
         <Route path="gebruikers" element={<UsersPage />} />
         <Route path="wijzigingen" element={<AuditPage />} />
       </Route>

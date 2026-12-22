@@ -2,7 +2,7 @@
 
 Interne applicatie voor werkeenheden en zuiveringen van Waterschap Vechtstromen.
 
-Fase 2 bevat inloggen, werkeenheden, zuiveringen, gebruikers, dashboard en het wijzigingenlog. Checklijsten uitvoeren en logboeken volgen pas na een aparte goedkeuring. De tabellen daarvoor staan al in de database, met sloten op gepubliceerde versies.
+De app bevat inloggen, werkeenheden, zuiveringen, gebruikers, checklijsten, registraties, logboeken, afwijkingen en het wijzigingenlog. Een gepubliceerde checklistversie blijft onveranderbaar.
 
 ## Lokaal starten
 
@@ -17,7 +17,7 @@ Vul in `.env.local` alleen de project-URL en de anon key. De service role key ho
 ## Eenmalig in Supabase
 
 1. Maak een project op [supabase.com](https://supabase.com).
-2. Open SQL Editor en voer `supabase/migrations/20261217170000_initial.sql` één keer uit. Voer daarna `supabase/migrations/20261222100500_revoke_public_function_execute.sql` uit.
+2. Open SQL Editor en voer de migraties in `supabase/migrations/` op volgorde uit, te beginnen bij `20261217170000_initial.sql`.
 3. Zet onder Authentication → Providers → Email nieuwe registratie uit. Wachtwoordlengte minimaal 8.
 4. Zet onder Authentication → URL Configuration de site-URL op het adres van de app, en voeg `https://jouw-domein/wachtwoord` toe. Lokaal is dat `http://localhost:5173/wachtwoord`.
 5. Zet e-mail klaar (SMTP of de ingebouwde mailer). Zonder mail komen uitnodigingen en resetmails niet aan.

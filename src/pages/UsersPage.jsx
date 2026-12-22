@@ -124,7 +124,7 @@ export function UsersPage() {
           <Field id="user-email" label="E-mailadres">
             <input id="user-email" type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required />
           </Field>
-          <Field id="user-role" label="Rol" hint="Medewerkers kunnen later checklijsten uitvoeren. Die schermen volgen na goedkeuring van fase 2.">
+            <Field id="user-role" label="Rol" hint="Medewerkers voeren checklijsten uit en schrijven in het logboek. Zij beheren geen checklijsten.">
             <select id="user-role" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })}>
               <option value="central_admin">Centrale beheerder</option>
               <option value="unit_admin">Werkeenheidbeheerder</option>

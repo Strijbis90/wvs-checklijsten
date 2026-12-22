@@ -131,7 +131,7 @@ nav[aria-label="Hoofdmenu"] a[aria-current="page"] { background: var(--navy-dark
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 0.8rem;
   margin: 1rem 0 1.5rem;
 }
@@ -253,6 +253,48 @@ th { color: var(--navy); font-weight: 600; }
   border-radius: 8px;
   padding: 0.7rem 0.9rem;
   margin-bottom: 0.5rem;
+}
+
+.plain-list.stacked li {
+  display: block;
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.answer-block {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin: 0 0 0.8rem;
+}
+
+.answer-block legend {
+  font-weight: 600;
+  color: var(--navy);
+  padding: 0 0.3rem;
+}
+
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+
+.check-line input {
+  width: auto;
 }
 
 details pre {

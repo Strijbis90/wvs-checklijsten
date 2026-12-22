@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { loadDashboard } from '../services/dashboard'
+import { frequencyLabels } from '../lib/labels'
 import { Feedback } from '../components/ui/Feedback'
 import { StatusBadge } from '../components/ui/StatusBadge'
 
@@ -57,6 +59,32 @@ export function DashboardPage() {
               <p>Gebruikers</p>
               <strong>{data.users}</strong>
             </article>
+            <article className="card">
+              <p>Nog uit te voeren</p>
+              <strong>{data.due.length}</strong>
+            </article>
+            <article className="card">
+              <p>Open afwijkingen</p>
+              <strong>{data.openDeviations}</strong>
+            </article>
+          </section>
+          <section>
+            <h2>Openstaande controles</h2>
+            {data.due.length === 0 ? <p>Er staan geen checklijsten open.</p> : (
+              <ul className="plain-list">
+                {data.due.map((row) => (
+                  <li key={row.id}>
+                    <span>
+                      <Link to={`/checklijsten/${row.id}`}>{row.name}</Link>
+                      {' · '}
+                      {row.treatment_plants?.name}
+                      {' · '}
+                      {frequencyLabels[row.frequency]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
           {!isCentral ? (
             <section>

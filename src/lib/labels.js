@@ -10,6 +10,28 @@ export const frequencyLabels = {
   monthly: 'Maandelijks',
 }
 
+export const answerTypeLabels = {
+  checkbox: 'Afvinken',
+  yes_no: 'Ja/nee',
+  number: 'Getal',
+  text: 'Vrije tekst',
+}
+
+export const versionStatusLabels = {
+  draft: 'Concept',
+  published: 'Gepubliceerd',
+}
+
+export const runStatusLabels = {
+  in_progress: 'Bezig',
+  completed: 'Afgerond',
+}
+
+export const deviationStatusLabels = {
+  open: 'Open',
+  handled: 'Afgehandeld',
+}
+
 export const entityLabels = {
   profiles: 'Gebruiker',
   work_units: 'Werkeenheid',
@@ -17,6 +39,9 @@ export const entityLabels = {
   checklists: 'Checklijst',
   checklist_versions: 'Checklistversie',
   checklist_items: 'Controlepunt',
+  checklist_runs: 'Registratie',
+  logbook_entries: 'Logboek',
+  deviations: 'Afwijking',
 }
 
 export function formatWhen(value) {

@@ -7,5 +7,9 @@ export function toMessage(error) {
   if (text.includes('Email not confirmed')) return 'Bevestig eerst het e-mailadres via de uitnodiging.'
   if (text.toLowerCase().includes('banned')) return 'Dit account is geblokkeerd.'
   if (text.includes('User already registered')) return 'Dit e-mailadres heeft al een account.'
+  if (text.includes('Je hebt geen rechten')) return 'Je hebt geen rechten voor deze actie.'
+  if (text.includes('minstens één controlepunt')) return 'Voeg eerst minstens één controlepunt toe.'
+  if (text.includes('al een conceptversie')) return 'Er is al een conceptversie.'
+  if (text.includes('onveranderbaar')) return text
   return text
 }

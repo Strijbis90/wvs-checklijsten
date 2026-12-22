@@ -1,22 +1,58 @@
 import { requireClient } from '../lib/supabaseClient'
 import { toMessage } from '../lib/messages'
+import { isDue } from '../lib/frequency'
 
-async function countRows(table) {
-  const { count, error } = await requireClient()
+async function countRows(table, filter) {
+  let query = requireClient()
     .from(table)
     .select('id', { count: 'exact', head: true })
+  if (filter) query = filter(query)
+  const { count, error } = await query
   if (error) throw new Error(toMessage(error))
   return count ?? 0
 }
 
+async function loadWorkSummary() {
+  const client = requireClient()
+  const [checklistsResult, runsResult, deviations] = await Promise.all([
+    client
+      .from('checklists')
+      .select('id, name, frequency, active, treatment_plants(name), checklist_versions(status)')
+      .eq('active', true),
+    client
+      .from('checklist_runs')
+      .select('completed_at, checklist_versions(checklist_id)')
+      .eq('status', 'completed')
+      .order('completed_at', { ascending: false }),
+    countRows('deviations', (query) => query.eq('status', 'open')),
+  ])
+  if (checklistsResult.error) throw new Error(toMessage(checklistsResult.error))
+  if (runsResult.error) throw new Error(toMessage(runsResult.error))
+
+  const lastByChecklist = {}
+  for (const run of runsResult.data || []) {
+    const checklistId = run.checklist_versions?.checklist_id
+    if (checklistId && !lastByChecklist[checklistId]) lastByChecklist[checklistId] = run.completed_at
+  }
+
+  const due = (checklistsResult.data || []).filter((row) => {
+    const published = (row.checklist_versions || []).some((version) => version.status === 'published')
+    return published && isDue(row.frequency, lastByChecklist[row.id])
+  })
+
+  return { due, openDeviations: deviations }
+}
+
 export async function loadDashboard(profile) {
+  const work = await loadWorkSummary()
+
   if (profile.role === 'central_admin') {
     const [units, plants, users] = await Promise.all([
       countRows('work_units'),
       countRows('treatment_plants'),
       countRows('profiles'),
     ])
-    return { units, plants, users, plantsList: [] }
+    return { units, plants, users, plantsList: [], ...work }
   }
 
   const client = requireClient()
@@ -37,5 +73,12 @@ export async function loadDashboard(profile) {
     unit = data
   }
 
-  return { units: unit ? 1 : 0, plants: plantsResult.data.length, users, plantsList: plantsResult.data, unit }
+  return {
+    units: unit ? 1 : 0,
+    plants: plantsResult.data.length,
+    users,
+    plantsList: plantsResult.data,
+    unit,
+    ...work,
+  }
 }
