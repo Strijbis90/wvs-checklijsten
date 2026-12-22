@@ -1,23 +1,8 @@
-import { createClient } from '@supabase/supabase-js'
+import { getSupabase, supabase, supabaseConfigError } from './supabase.js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY
-
-export const isSupabaseConfigured = Boolean(url && key)
-
-export const supabase = isSupabaseConfigured
-  ? createClient(url, key, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
-      },
-    })
-  : null
+export { supabase }
+export const isSupabaseConfigured = !supabaseConfigError
 
 export function requireClient() {
-  if (!supabase) {
-    throw new Error('Supabase is nog niet geconfigureerd. Vul .env.local in.')
-  }
-  return supabase
+  return getSupabase()
 }

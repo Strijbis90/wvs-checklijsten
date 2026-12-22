@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 .env
+.env.local
 supabase/.temp
 supabase/.branches
 dist-ssr

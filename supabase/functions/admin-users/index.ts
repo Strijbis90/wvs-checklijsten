@@ -28,8 +28,11 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const authHeader = req.headers.get("Authorization");
 
-  if (!supabaseUrl || !anonKey || !serviceKey || !authHeader) {
+  if (!supabaseUrl || !anonKey || !serviceKey) {
     return json(500, { error: "De serverfunctie is niet volledig geconfigureerd." });
+  }
+  if (!authHeader) {
+    return json(401, { error: "Log opnieuw in." });
   }
 
   const userClient = createClient(supabaseUrl, anonKey, {
