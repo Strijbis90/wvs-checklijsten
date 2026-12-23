@@ -6,7 +6,8 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const roles = new Set(["central_admin", "unit_admin", "employee"]);
+const roles = new Set(["central_admin", "coordinator", "unit_admin", "employee"]);
+const rolesWithoutUnit = new Set(["central_admin", "coordinator"]);
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -73,12 +74,12 @@ Deno.serve(async (req) => {
     const email = String(body.email || "").trim().toLowerCase();
     const fullName = String(body.full_name || "").trim();
     const role = body.role;
-    const workUnitId = role === "central_admin" ? null : body.work_unit_id;
+    const workUnitId = rolesWithoutUnit.has(role) ? null : body.work_unit_id;
 
     if (!email.includes("@")) return json(400, { error: "Vul een geldig e-mailadres in." });
     if (!fullName) return json(400, { error: "Vul een naam in." });
     if (!roles.has(role)) return json(400, { error: "Kies een geldige rol." });
-    if (role !== "central_admin" && !workUnitId) {
+    if (!rolesWithoutUnit.has(role) && !workUnitId) {
       return json(400, { error: "Kies een werkeenheid." });
     }
 

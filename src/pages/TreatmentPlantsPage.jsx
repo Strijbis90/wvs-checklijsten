@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
+import { canManagePlants, seesAllUnits } from '../lib/roles'
 import { listWorkUnits } from '../services/workUnits'
 import {
   listTreatmentPlants,
@@ -15,7 +16,8 @@ const emptyForm = { id: null, name: '', description: '', workUnitId: '' }
 
 export function TreatmentPlantsPage() {
   const { profile } = useAuth()
-  const canManage = profile.role === 'central_admin' || profile.role === 'unit_admin'
+  const canManage = canManagePlants(profile.role)
+  const picksUnit = seesAllUnits(profile.role)
   const [rows, setRows] = useState([])
   const [units, setUnits] = useState([])
   const [form, setForm] = useState(emptyForm)
@@ -37,7 +39,7 @@ export function TreatmentPlantsPage() {
   function startCreate() {
     setForm({
       ...emptyForm,
-      workUnitId: profile.role === 'central_admin' ? '' : profile.work_unit_id,
+      workUnitId: picksUnit ? '' : profile.work_unit_id,
     })
     setOpen(true)
     setError('')
@@ -109,7 +111,7 @@ export function TreatmentPlantsPage() {
             <textarea id="plant-description" rows={3} value={form.description} onChange={(event) => setForm({ ...form, description: event.target.value })} />
           </Field>
           <Field id="plant-unit" label="Werkeenheid">
-            {profile.role === 'central_admin' ? (
+            {picksUnit ? (
               <select id="plant-unit" value={form.workUnitId} onChange={(event) => setForm({ ...form, workUnitId: event.target.value })} required>
                 <option value="">Kies een werkeenheid</option>
                 {units.filter((unit) => unit.active || unit.id === form.workUnitId).map((unit) => (

@@ -1,6 +1,7 @@
 import { requireClient } from '../lib/supabaseClient'
 import { toMessage } from '../lib/messages'
 import { isDue } from '../lib/frequency'
+import { canSeeUsers, seesAllUnits } from '../lib/roles'
 
 async function countRows(table, filter) {
   let query = requireClient()
@@ -46,11 +47,11 @@ async function loadWorkSummary() {
 export async function loadDashboard(profile) {
   const work = await loadWorkSummary()
 
-  if (profile.role === 'central_admin') {
+  if (seesAllUnits(profile.role)) {
     const [units, plants, users] = await Promise.all([
       countRows('work_units'),
       countRows('treatment_plants'),
-      countRows('profiles'),
+      canSeeUsers(profile.role) ? countRows('profiles') : Promise.resolve(0),
     ])
     return { units, plants, users, plantsList: [], ...work }
   }

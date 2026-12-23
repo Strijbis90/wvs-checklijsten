@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './hooks/useAuth'
 import { isSupabaseConfigured } from './lib/supabaseClient'
+import { canSeeAudit, canSeeUsers } from './lib/roles'
 import { AppShell } from './components/layout/AppShell'
 import { LoginPage } from './pages/LoginPage'
 import { PasswordPage } from './pages/PasswordPage'
@@ -22,6 +23,12 @@ function RequireAuth() {
   return <AppShell />
 }
 
+function RequirePage({ allow, children }) {
+  const { profile } = useAuth()
+  if (!profile || !allow(profile.role)) return <Navigate to="/" replace />
+  return children
+}
+
 export default function App() {
   return (
     <Routes>
@@ -35,8 +42,8 @@ export default function App() {
         <Route path="checklijsten/:checklistId" element={<ChecklistDetailPage />} />
         <Route path="registraties/:runId" element={<ChecklistRunPage />} />
         <Route path="logboeken" element={<LogbooksPage />} />
-        <Route path="gebruikers" element={<UsersPage />} />
-        <Route path="wijzigingen" element={<AuditPage />} />
+        <Route path="gebruikers" element={<RequirePage allow={canSeeUsers}><UsersPage /></RequirePage>} />
+        <Route path="wijzigingen" element={<RequirePage allow={canSeeAudit}><AuditPage /></RequirePage>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

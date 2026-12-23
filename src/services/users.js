@@ -1,5 +1,6 @@
 import { requireClient } from '../lib/supabaseClient'
 import { toMessage } from '../lib/messages'
+import { roleHasNoUnit } from '../lib/roles'
 
 export async function listUsers() {
   const { data, error } = await requireClient()
@@ -16,7 +17,7 @@ export async function updateUserRights(id, { fullName, role, workUnitId }) {
     .update({
       full_name: fullName.trim(),
       role,
-      work_unit_id: role === 'central_admin' ? null : workUnitId,
+      work_unit_id: roleHasNoUnit(role) ? null : workUnitId,
     })
     .eq('id', id)
     .select('id')

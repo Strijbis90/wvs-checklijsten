@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { canManagePlants } from '../lib/roles'
 import {
   addItem,
   createNextDraft,
@@ -32,7 +33,7 @@ export function ChecklistDetailPage() {
   const { checklistId } = useParams()
   const navigate = useNavigate()
   const { profile } = useAuth()
-  const canManage = profile.role === 'central_admin' || profile.role === 'unit_admin'
+  const canManage = canManagePlants(profile.role)
   const [checklist, setChecklist] = useState(null)
   const [versions, setVersions] = useState([])
   const [items, setItems] = useState([])

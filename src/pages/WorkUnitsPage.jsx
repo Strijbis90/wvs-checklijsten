@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
+import { seesAllUnits } from '../lib/roles'
 import { listWorkUnits, saveWorkUnit, setWorkUnitActive } from '../services/workUnits'
 import { Button } from '../components/ui/Button'
 import { Field } from '../components/ui/Field'
@@ -78,7 +79,9 @@ export function WorkUnitsPage() {
           <p className="lead">
             {canManage
               ? 'Elke werkeenheid heeft een eigen omgeving.'
-              : 'Je ziet alleen je eigen werkeenheid.'}
+              : seesAllUnits(profile.role)
+                ? 'Overzicht van alle werkeenheden.'
+                : 'Je ziet alleen je eigen werkeenheid.'}
           </p>
         </div>
         {canManage ? (

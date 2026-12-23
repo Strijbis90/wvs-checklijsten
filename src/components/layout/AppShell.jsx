@@ -4,6 +4,7 @@ import logo from '../../assets/logo-vechtstromen.svg'
 import { roleLabels } from '../../lib/labels'
 import { signOut } from '../../services/auth'
 import { useAuth } from '../../hooks/useAuth'
+import { canSeeAudit, canSeeUsers } from '../../lib/roles'
 import { Button } from '../ui/Button'
 
 const links = [
@@ -12,8 +13,8 @@ const links = [
   { to: '/zuiveringen', label: 'Zuiveringen' },
   { to: '/checklijsten', label: 'Checklijsten' },
   { to: '/logboeken', label: 'Logboeken' },
-  { to: '/gebruikers', label: 'Gebruikers', roles: ['central_admin', 'unit_admin'] },
-  { to: '/wijzigingen', label: 'Wijzigingen' },
+  { to: '/gebruikers', label: 'Gebruikers', visible: canSeeUsers },
+  { to: '/wijzigingen', label: 'Wijzigingen', visible: canSeeAudit },
 ]
 
 export function AppShell() {
@@ -53,7 +54,7 @@ export function AppShell() {
     )
   }
 
-  const visible = links.filter((link) => !link.roles || link.roles.includes(profile.role))
+  const visible = links.filter((link) => !link.visible || link.visible(profile.role))
 
   return (
     <>

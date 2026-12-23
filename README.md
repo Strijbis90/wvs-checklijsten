@@ -4,6 +4,8 @@ Interne applicatie voor werkeenheden en zuiveringen van Waterschap Vechtstromen.
 
 De app bevat inloggen, werkeenheden, zuiveringen, gebruikers, checklijsten, registraties, logboeken, afwijkingen en het wijzigingenlog. Een gepubliceerde checklistversie blijft onveranderbaar.
 
+Rollen: centrale beheerder ziet en beheert alles. Organisatiebeheerder ziet alle werkeenheden en beheert zuiveringen en checklijsten, zonder gebruikers of wijzigingen. Werkeenheidbeheerder en medewerker zien alleen de eigen werkeenheid.
+
 ## Lokaal starten
 
 ```powershell

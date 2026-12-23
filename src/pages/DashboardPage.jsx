@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import { canSeeUsers, seesAllUnits } from '../lib/roles'
 import { loadDashboard } from '../services/dashboard'
 import { frequencyLabels } from '../lib/labels'
 import { Feedback } from '../components/ui/Feedback'
@@ -25,13 +26,14 @@ export function DashboardPage() {
     }
   }, [profile])
 
-  const isCentral = profile.role === 'central_admin'
+  const seesAll = seesAllUnits(profile.role)
+  const showUsers = canSeeUsers(profile.role)
 
   return (
     <>
       <h1>Dashboard</h1>
       <p className="lead">
-        {isCentral
+        {seesAll
           ? 'Overzicht van alle werkeenheden.'
           : 'Overzicht van je eigen werkeenheid. Gegevens van andere eenheden zijn niet zichtbaar.'}
       </p>
@@ -40,7 +42,7 @@ export function DashboardPage() {
       {data ? (
         <>
           <section className="cards" aria-label="Aantallen">
-            {isCentral ? (
+            {seesAll ? (
               <article className="card">
                 <p>Werkeenheden</p>
                 <strong>{data.units}</strong>
@@ -55,10 +57,12 @@ export function DashboardPage() {
               <p>Zuiveringen</p>
               <strong>{data.plants}</strong>
             </article>
-            <article className="card">
-              <p>Gebruikers</p>
-              <strong>{data.users}</strong>
-            </article>
+            {showUsers ? (
+              <article className="card">
+                <p>Gebruikers</p>
+                <strong>{data.users}</strong>
+              </article>
+            ) : null}
             <article className="card">
               <p>Nog uit te voeren</p>
               <strong>{data.due.length}</strong>
@@ -86,7 +90,7 @@ export function DashboardPage() {
               </ul>
             )}
           </section>
-          {!isCentral ? (
+          {!seesAll ? (
             <section>
               <h2>Eigen zuiveringen</h2>
               {data.plantsList.length === 0 ? <p>Er zijn nog geen zuiveringen in je werkeenheid.</p> : (

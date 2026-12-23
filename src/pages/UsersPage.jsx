@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../hooks/useAuth'
+import { roleHasNoUnit } from '../lib/roles'
 import { listWorkUnits } from '../services/workUnits'
 import {
   createUser,
@@ -49,7 +50,7 @@ export function UsersPage() {
         email: form.email,
         full_name: form.fullName,
         role: form.role,
-        work_unit_id: form.role === 'central_admin' ? null : form.workUnitId,
+        work_unit_id: roleHasNoUnit(form.role) ? null : form.workUnitId,
       })
       setForm(emptyForm)
       setOpen(false)
@@ -127,11 +128,12 @@ export function UsersPage() {
             <Field id="user-role" label="Rol" hint="Medewerkers voeren checklijsten uit en schrijven in het logboek. Zij beheren geen checklijsten.">
             <select id="user-role" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })}>
               <option value="central_admin">Centrale beheerder</option>
+              <option value="coordinator">Organisatiebeheerder</option>
               <option value="unit_admin">Werkeenheidbeheerder</option>
               <option value="employee">Medewerker</option>
             </select>
           </Field>
-          {form.role === 'central_admin' ? null : (
+          {roleHasNoUnit(form.role) ? null : (
             <Field id="user-unit" label="Werkeenheid">
               <select id="user-unit" value={form.workUnitId} onChange={(event) => setForm({ ...form, workUnitId: event.target.value })} required>
                 <option value="">Kies een werkeenheid</option>
@@ -215,11 +217,12 @@ export function UsersPage() {
           <Field id="rights-role" label="Rol">
             <select id="rights-role" value={editing.role} onChange={(event) => setEditing({ ...editing, role: event.target.value })}>
               <option value="central_admin">Centrale beheerder</option>
+              <option value="coordinator">Organisatiebeheerder</option>
               <option value="unit_admin">Werkeenheidbeheerder</option>
               <option value="employee">Medewerker</option>
             </select>
           </Field>
-          {editing.role === 'central_admin' ? null : (
+          {roleHasNoUnit(editing.role) ? null : (
             <Field id="rights-unit" label="Werkeenheid">
               <select id="rights-unit" value={editing.workUnitId} onChange={(event) => setEditing({ ...editing, workUnitId: event.target.value })} required>
                 <option value="">Kies een werkeenheid</option>

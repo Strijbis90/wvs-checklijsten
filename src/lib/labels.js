@@ -1,5 +1,6 @@
 export const roleLabels = {
   central_admin: 'Centrale beheerder',
+  coordinator: 'Organisatiebeheerder',
   unit_admin: 'Werkeenheidbeheerder',
   employee: 'Medewerker',
 }
